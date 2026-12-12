@@ -7,27 +7,31 @@
   <style>
     :root {
       --bg: #fafafa;
-      --surface: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
       --text: #111111;
       --muted: #737373;
-      --border: #e5e5e5;
+      --border: rgba(229, 229, 229, 0.85);
       --accent: #111111;
       --accent-fg: #ffffff;
       --pill-bg: #f0f0f0;
       --active-ring: rgba(17, 17, 17, 0.08);
       --danger: #dc2626;
-      --girl-bg: rgba(236, 72, 153, 0.08);
+      --girl-bg: rgba(236, 72, 153, 0.09);
       --girl-text: #be185d;
-      --boy-bg: rgba(59, 130, 246, 0.08);
+      --boy-bg: rgba(59, 130, 246, 0.09);
       --boy-text: #1d4ed8;
+      --watermark-opacity: 0.055;
+      --gold: #d4af37;
     }
 
     [data-theme="dark"] {
       --bg: #0c0c0c;
-      --surface: #161616;
+      --surface: rgba(22, 22, 22, 0.86);
+      --surface-solid: #161616;
       --text: #f5f5f5;
       --muted: #8e8e8e;
-      --border: #262626;
+      --border: rgba(38, 38, 38, 0.9);
       --accent: #f5f5f5;
       --accent-fg: #0c0c0c;
       --pill-bg: #222222;
@@ -36,6 +40,7 @@
       --girl-text: #f472b6;
       --boy-bg: rgba(96, 165, 250, 0.14);
       --boy-text: #60a5fa;
+      --watermark-opacity: 0.075;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,10 +52,101 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       padding: 20px 16px 72px;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .container { max-width: 640px; margin: 0 auto; }
+    /* Стартовый экран с плавным появлением и растворением логотипа */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 9999;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 112px;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.88) translateY(10px);
+      animation: splashLogoIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 12px 28px rgba(212, 175, 55, 0.25));
+    }
+
+    .splash-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: splashTextIn 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashLogoIn {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes splashTextIn {
+      to {
+        opacity: 0.9;
+      }
+    }
+
+    /* Огромный полупрозрачный логотип на заднем фоне */
+    .bg-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(76vw, 480px);
+      height: auto;
+      opacity: var(--watermark-opacity);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Анимация плавного появления элементов */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
     header {
       display: flex;
@@ -58,6 +154,18 @@
       align-items: center;
       margin-bottom: 16px;
       gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini-logo {
+      width: 24px;
+      height: auto;
+      flex-shrink: 0;
     }
 
     .brand-group { display: flex; flex-direction: column; }
@@ -69,6 +177,8 @@
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text);
       height: 34px;
       padding: 0 11px;
@@ -79,10 +189,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .icon-btn:hover { border-color: var(--muted); }
+    .icon-btn:hover { border-color: var(--muted); transform: translateY(-1px); }
+    .icon-btn:active { transform: scale(0.97); }
     .icon-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
     /* Вкладки навигации: Меню / Дежурство */
@@ -105,23 +216,25 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .nav-tab.active {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
-      box-shadow: 0 2px 6px var(--active-ring);
+      box-shadow: 0 2px 8px var(--active-ring);
     }
 
     /* Главная карточка: Сейчас / Следующее */
     .hero {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
       margin-bottom: 26px;
-      box-shadow: 0 8px 24px var(--active-ring);
+      box-shadow: 0 10px 30px var(--active-ring);
     }
 
     .hero-meta {
@@ -147,7 +260,20 @@
     }
 
     .badge.upcoming { background: var(--pill-bg); color: var(--text); }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
     .hero-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .hero-meal-title { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 
@@ -164,6 +290,12 @@
       background: var(--bg);
       display: flex;
       flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .hero-dish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--active-ring);
     }
 
     .hero-dish-img {
@@ -172,6 +304,11 @@
       object-fit: cover;
       background: var(--pill-bg);
       display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-dish-card:hover .hero-dish-img {
+      transform: scale(1.03);
     }
 
     .hero-dish-name {
@@ -271,35 +408,48 @@
     .day-btn {
       border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--muted);
       border-radius: 10px;
       padding: 8px 0;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
     }
 
+    .day-btn:hover { transform: translateY(-2px); border-color: var(--muted); }
     .day-btn span.date-num { font-size: 10px; opacity: 0.75; }
-    .day-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .day-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--active-ring);
+    }
 
     /* Список приёмов пищи */
     .timeline { display: flex; flex-direction: column; gap: 10px; }
 
     .meal-card {
       background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
+    .meal-card:hover { transform: translateY(-1px); }
     .meal-card.past { opacity: 0.45; }
     .meal-card.highlight { border-color: var(--text); }
 
@@ -330,6 +480,8 @@
       justify-content: space-between;
       align-items: center;
       background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
@@ -419,6 +571,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -429,7 +582,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
@@ -438,6 +591,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      animation: fadeSlideUp 0.25s ease both;
     }
 
     .modal-tabs {
@@ -460,7 +614,7 @@
       cursor: pointer;
     }
 
-    .modal-tab.active { background: var(--surface); color: var(--text); }
+    .modal-tab.active { background: var(--surface-solid); color: var(--text); }
     .error-msg { color: var(--danger); font-size: 12px; }
 
     .pin-manager {
@@ -488,11 +642,49 @@
   </style>
 </head>
 <body>
+  <!-- Стартовая заставка с плавным появлением и исчезновением логотипа -->
+  <div class="splash-screen" id="splashScreen">
+    <svg class="splash-logo" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldSplash" x1="0" y1="0" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E7C547"/>
+          <stop offset="50%" stop-color="#D6AE32"/>
+          <stop offset="100%" stop-color="#BE9422"/>
+        </linearGradient>
+      </defs>
+      <path d="M138 14L28 366H110C112 280 145 215 172 162C190 125 182 65 138 14Z" fill="url(#goldSplash)"/>
+      <path d="M164 12C206 54 226 112 204 166C198 180 190 192 182 202C212 205 245 235 256 286C262 315 258 344 246 366H372L254 34C246 18 232 12 212 12H164Z" fill="url(#goldSplash)"/>
+      <path d="M180 264C144 264 118 292 118 328C118 342 122 355 129 366H231C238 355 242 342 242 328C242 292 216 264 180 264Z" fill="url(#goldSplash)"/>
+    </svg>
+    <div class="splash-title">AKYLMAN • CANTEEN</div>
+  </div>
+
+  <!-- Огромный полупрозрачный логотип на заднем фоне -->
+  <svg class="bg-watermark" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldWatermark" x1="0" y1="0" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E7C547"/>
+        <stop offset="50%" stop-color="#D6AE32"/>
+        <stop offset="100%" stop-color="#BE9422"/>
+      </linearGradient>
+    </defs>
+    <path d="M138 14L28 366H110C112 280 145 215 172 162C190 125 182 65 138 14Z" fill="url(#goldWatermark)"/>
+    <path d="M164 12C206 54 226 112 204 166C198 180 190 192 182 202C212 205 245 235 256 286C262 315 258 344 246 366H372L254 34C246 18 232 12 212 12H164Z" fill="url(#goldWatermark)"/>
+    <path d="M180 264C144 264 118 292 118 328C118 342 122 355 129 366H231C238 355 242 342 242 328C242 292 216 264 180 264Z" fill="url(#goldWatermark)"/>
+  </svg>
+
   <div class="container">
-    <header>
-      <div class="brand-group">
-        <div class="brand" id="brandTitle">Ашкана • Меню</div>
-        <div class="clock" id="clock">--:--</div>
+    <header class="animate-in" style="animation-delay: 0.05s;">
+      <div class="brand-row">
+        <svg class="brand-mini-logo" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M138 14L28 366H110C112 280 145 215 172 162C190 125 182 65 138 14Z" fill="#D6AE32"/>
+          <path d="M164 12C206 54 226 112 204 166C198 180 190 192 182 202C212 205 245 235 256 286C262 315 258 344 246 366H372L254 34C246 18 232 12 212 12H164Z" fill="#D6AE32"/>
+          <path d="M180 264C144 264 118 292 118 328C118 342 122 355 129 366H231C238 355 242 342 242 328C242 292 216 264 180 264Z" fill="#D6AE32"/>
+        </svg>
+        <div class="brand-group">
+          <div class="brand" id="brandTitle">Ашкана • Меню</div>
+          <div class="clock" id="clock">--:--</div>
+        </div>
       </div>
       <div class="controls">
         <button class="icon-btn" id="langBtn" onclick="toggleLang()">ENG</button>
@@ -500,7 +692,7 @@
       </div>
     </header>
 
-    <div class="nav-tabs">
+    <div class="nav-tabs animate-in" style="animation-delay: 0.1s;">
       <button class="nav-tab active" id="tabMenuBtn" onclick="switchTab('menu')">Меню</button>
       <button class="nav-tab" id="tabDutyBtn" onclick="switchTab('duty')">Кезмет (Дежурство)</button>
     </div>
@@ -518,10 +710,10 @@
 
     <!-- ВКЛАДКА 1: МЕНЮ -->
     <div id="menuView">
-      <section class="hero" id="hero"></section>
-      <div class="section-label" id="dayLabel">Күндүн менюсу</div>
-      <div class="days-bar" id="daysBar"></div>
-      <div class="timeline" id="timeline"></div>
+      <section class="hero animate-in" style="animation-delay: 0.16s;" id="hero"></section>
+      <div class="section-label animate-in" style="animation-delay: 0.22s;" id="dayLabel">Күндүн менюсу</div>
+      <div class="days-bar animate-in" style="animation-delay: 0.26s;" id="daysBar"></div>
+      <div class="timeline animate-in" style="animation-delay: 0.32s;" id="timeline"></div>
     </div>
 
     <!-- ВКЛАДКА 2: КЕЗМЕТ (ДЕЖУРСТВО) -->
@@ -577,7 +769,14 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // 14 классов по кругу (без 11-C)
+    // Плавное скрытие стартовой заставки через 1.1 секунду
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = document.getElementById("splashScreen");
+        if (splash) splash.classList.add("hidden");
+      }, 1100);
+    });
+
     const CLASSES = [
       "7-A", "7-B", "7-C",
       "8-A", "8-B", "8-C",
@@ -586,7 +785,6 @@
       "11-A", "11-B"
     ];
 
-    // Опорная дата: 12 декабря 2026 года дежурит 10-A (индекс 9)
     const ANCHOR_DUTY_DATE = new Date(2026, 11, 12, 0, 0, 0);
     const ANCHOR_CLASS_IDX = 9; // 10-A
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -836,10 +1034,9 @@
 
     let dutyState = JSON.parse(localStorage.getItem("akylman_duty_cache") || "null") || buildDefaultDutyState();
 
-    // Роль: null | { type: 'super' } | { type: 'prefect', className: '10-A' }
     let adminRole = JSON.parse(sessionStorage.getItem("akylman_prefect_role") || "null");
     let currentTab = "menu";
-    let dutyDayOffset = 0; // 0 = сегодня, 1 = завтра, -1 = вчера
+    let dutyDayOffset = 0;
     let loginMode = "prefect";
 
     let lang = localStorage.getItem("akylman_lang") || "ky";
@@ -1006,7 +1203,6 @@
       dutyState.pins[cls] = value.trim() || "1111";
     };
 
-    // Авторизация: Главный админ (Firebase Auth) или Староста (PIN)
     onAuthStateChanged(auth, (user) => {
       if (user) {
         adminRole = { type: "super" };
@@ -1091,18 +1287,29 @@
       render();
     };
 
+    function replayAnimation(el) {
+      if (!el) return;
+      el.classList.remove("animate-in");
+      void el.offsetWidth;
+      el.classList.add("animate-in");
+    }
+
     window.switchTab = function (tab) {
       currentTab = tab;
       document.getElementById("tabMenuBtn").classList.toggle("active", tab === "menu");
       document.getElementById("tabDutyBtn").classList.toggle("active", tab === "duty");
-      document.getElementById("menuView").style.display = tab === "menu" ? "block" : "none";
-      document.getElementById("dutyView").style.display = tab === "duty" ? "block" : "none";
+      const menuEl = document.getElementById("menuView");
+      const dutyEl = document.getElementById("dutyView");
+      menuEl.style.display = tab === "menu" ? "block" : "none";
+      dutyEl.style.display = tab === "duty" ? "block" : "none";
       render();
+      replayAnimation(tab === "menu" ? menuEl : dutyEl);
     };
 
     window.shiftDutyDay = function (delta) {
       dutyDayOffset += delta;
       render();
+      replayAnimation(document.getElementById("dutyView"));
     };
 
     window.toggleTheme = function () {
@@ -1125,6 +1332,7 @@
     window.selectDay = function (idx) {
       selectedDayIdx = idx;
       render();
+      replayAnimation(document.getElementById("timeline"));
     };
 
     function formatDiff(mins, t) {
