@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ашкана — Меню</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111111;
+      --muted: #737373;
+      --border: #e5e5e5;
+      --accent: #111111;
+      --accent-fg: #ffffff;
+      --pill-bg: #f0f0f0;
+      --active-ring: rgba(17, 17, 17, 0.08);
+      --danger: #dc2626;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0c0c;
+      --surface: #161616;
+      --text: #f5f5f5;
+      --muted: #8e8e8e;
+      --border: #262626;
+      --accent: #f5f5f5;
+      --accent-fg: #0c0c0c;
+      --pill-bg: #222222;
+      --active-ring: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 72px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; }
+    .brand { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .controls { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--muted); }
+    .icon-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Главная карточка: Сейчас / Следующее */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px var(--active-ring);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .badge.upcoming { background: var(--pill-bg); color: var(--text); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+    .hero-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .hero-meal-title { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-dish-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-dish-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--pill-bg);
+      display: block;
+    }
+
+    .hero-dish-name {
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Навигация по дням */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .days-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .day-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .day-btn span.date-num { font-size: 10px; opacity: 0.75; }
+    .day-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Список приёмов пищи */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meal-card.past { opacity: 0.45; }
+    .meal-card.highlight { border-color: var(--text); }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meal-name { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .meal-hour { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .meal-dishes-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dish-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--pill-bg);
+      flex-shrink: 0;
+    }
+
+    .dish-title { font-size: 15px; font-weight: 500; flex: 1; }
+
+    /* Админ панель и модалка */
+    .admin-bar {
+      background: var(--surface);
+      border: 1px dashed var(--muted);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .admin-edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-row-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .file-label {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .footer-admin {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h3 { font-size: 17px; }
+    .error-msg { color: var(--danger); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-group">
+        <div class="brand" id="brandTitle">Ашкана • Меню</div>
+        <div class="clock" id="clock">--:--</div>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="langBtn" onclick="toggleLang()">ENG</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="admin-bar" id="adminBar" style="display:none;">
+      <div>
+        <div style="font-weight:600;">Режим админа</div>
+        <div id="dbSizeInfo" style="font-size:11px; color:var(--muted);">База: ~0 КБ / 1000 КБ</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn primary" id="saveBtn" onclick="saveMenuToCloud()">Сохранить</button>
+        <button class="icon-btn" onclick="logoutAdmin()">Выйти</button>
+      </div>
+    </div>
+
+    <section class="hero" id="hero"></section>
+
+    <div class="section-label" id="dayLabel">Күндүн менюсу</div>
+    <div class="days-bar" id="daysBar"></div>
+    <div class="timeline" id="timeline"></div>
+
+    <div class="footer-admin">
+      <button class="footer-link" id="openAdminBtn" onclick="openLoginModal()">Редактировать меню (Админ)</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно входа админа -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>Вход для администратора</h3>
+      <input type="email" id="adminEmail" placeholder="Админ Email" />
+      <input type="password" id="adminPass" placeholder="Пароль" />
+      <div class="error-msg" id="loginError"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="icon-btn" onclick="closeLoginModal()">Отмена</button>
+        <button class="icon-btn primary" onclick="loginAdmin()">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPw59gVyw7wVaismwuvMG3xACwGP1mBlY",
+      authDomain: "comfort-b746b.firebaseapp.com",
+      projectId: "comfort-b746b",
+      storageBucket: "comfort-b746b.firebasestorage.app",
+      messagingSenderId: "600429993477",
+      appId: "1:600429993477:web:a79dedc2986515c9c3466c",
+      measurementId: "G-X9PVV69E4J"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const UI = {
+      ky: {
+        brand: "Ашкана • Меню",
+        langSwitch: "ENG",
+        nowBadge: "Азыр берилип жатат",
+        nextBadge: "Кийинки тамак",
+        tomorrow: "Эртең",
+        todayTag: "Бүгүн",
+        weekLabel: (w) => `${w}-жума`,
+        now: "азыр",
+        inHoursMins: (h, m) => `${h} саат ${m} мүн. кийин`,
+        inHours: (h) => `${h} сааттан кийин`,
+        inMins: (m) => `${m} мүнөттөн кийин`,
+        meals: {
+          breakfast: "Эртең мененки тамак",
+          snack1: "Чай сааты",
+          lunch: "Түшкү тамак",
+          dinner: "Кечки тамак",
+          snack2: "Кечки чай сааты"
+        },
+        days: [
+          { key: "mon", short: "Дш", full: "Дүйшөмбү" },
+          { key: "tue", short: "Шш", full: "Шейшемби" },
+          { key: "wed", short: "Шр", full: "Шаршемби" },
+          { key: "thu", short: "Бш", full: "Бейшемби" },
+          { key: "fri", short: "Жм", full: "Жума" },
+          { key: "sat", short: "Иш", full: "Ишемби" },
+          { key: "sun", short: "Жк", full: "Жекшемби" }
+        ]
+      },
+      en: {
+        brand: "Canteen • Menu",
+        langSwitch: "КЫР",
+        nowBadge: "Serving now",
+        nextBadge: "Up next",
+        tomorrow: "Tomorrow",
+        todayTag: "Today",
+        weekLabel: (w) => `Week ${w}`,
+        now: "now",
+        inHoursMins: (h, m) => `in ${h}h ${m}m`,
+        inHours: (h) => `in ${h}h`,
+        inMins: (m) => `in ${m}m`,
+        meals: {
+          breakfast: "Breakfast",
+          snack1: "Morning Tea",
+          lunch: "Lunch",
+          dinner: "Dinner",
+          snack2: "Evening Tea"
+        },
+        days: [
+          { key: "mon", short: "Mon", full: "Monday" },
+          { key: "tue", short: "Tue", full: "Tuesday" },
+          { key: "wed", short: "Wed", full: "Wednesday" },
+          { key: "thu", short: "Thu", full: "Thursday" },
+          { key: "fri", short: "Fri", full: "Friday" },
+          { key: "sat", short: "Sat", full: "Saturday" },
+          { key: "sun", short: "Sun", full: "Sunday" }
+        ]
+      }
+    };
+
+    const MEAL_SLOTS = [
+      { id: "breakfast", start: "07:30", end: "09:00" },
+      { id: "snack1",    start: "10:30", end: "11:15" },
+      { id: "lunch",     start: "12:30", end: "14:00" },
+      { id: "dinner",    start: "18:00", end: "19:30" },
+      { id: "snack2",    start: "20:30", end: "21:30" }
+    ];
+
+    const DEFAULT_IMAGES = {
+      porridge: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&q=80",
+      omelet:   "https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&q=80",
+      egg:      "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80",
+      soup:     "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80",
+      plov:     "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+      laghman:  "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80",
+      meat:     "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
+      pastry:   "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80",
+      cake:     "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80"
+    };
+
+    const DEFAULT_MENU = {
+      1: {
+        mon: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Дымдап бышкан омлет", en: "Steamed Omelet", img: "omelet" }],
+          snack1:    [{ ky: "Медовик", en: "Honey Cake", img: "cake" }],
+          lunch:     [{ ky: "Борщ", en: "Borscht", img: "soup" }, { ky: "Булгур котлет менен", en: "Bulgur with Cutlet", img: "meat" }],
+          dinner:    [{ ky: "Уй этинен шорпо", en: "Beef Soup", img: "soup" }, { ky: "Гречка эт подлива менен", en: "Buckwheat with Beef", img: "meat" }],
+          snack2:    [{ ky: "Самсы эт менен", en: "Meat Samsa", img: "pastry" }]
+        },
+        tue: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Хачапури", en: "Khachapuri", img: "pastry" }],
+          snack1:    [{ ky: "Таттуу токоч", en: "Sweet Bun", img: "pastry" }],
+          lunch:     [{ ky: "Фрикаделька шорпосу", en: "Meatball Soup", img: "soup" }, { ky: "Палоо эт менен", en: "Beef Plov", img: "plov" }],
+          dinner:    [{ ky: "Рассольник", en: "Rassolnik Soup", img: "soup" }, { ky: "Лазанья", en: "Lasagna", img: "meat" }],
+          snack2:    [{ ky: "Пирожки картошка менен", en: "Potato Pirozhki", img: "pastry" }]
+        },
+        wed: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Сууга бышкан жумуртка", en: "Boiled Egg", img: "egg" }],
+          snack1:    [{ ky: "Быштак менен пирог", en: "Cottage Cheese Pie", img: "cake" }],
+          lunch:     [{ ky: "Той шорпосу", en: "Festive Soup", img: "soup" }, { ky: "Бешбармак", en: "Beshbarmak", img: "meat" }],
+          dinner:    [{ ky: "Мампар", en: "Mampar Soup", img: "soup" }, { ky: "Картошка котлет менен", en: "Potatoes with Cutlet", img: "meat" }],
+          snack2:    [{ ky: "Булочка сгущенка менен", en: "Condensed Milk Bun", img: "pastry" }]
+        },
+        thu: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Быштак десертный", en: "Sweet Cottage Cheese", img: "cake" }],
+          snack1:    [{ ky: "Печенье", en: "Cookies", img: "pastry" }],
+          lunch:     [{ ky: "Казан шорпосу", en: "Kazan Soup", img: "soup" }, { ky: "Куурулган балык гарнир менен", en: "Fried Fish with Side", img: "meat" }],
+          dinner:    [{ ky: "Кесме шорпосу", en: "Noodle Soup", img: "soup" }, { ky: "Вермишель уй эти менен", en: "Vermicelli with Beef", img: "laghman" }],
+          snack2:    [{ ky: "Рулет мак менен", en: "Poppy Seed Roll", img: "pastry" }]
+        },
+        fri: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Картошка оладьи", en: "Potato Pancakes", img: "pastry" }],
+          snack1:    [{ ky: "Кекс алма менен", en: "Apple Muffin", img: "cake" }],
+          lunch:     [{ ky: "Эт шорпосу", en: "Meat Soup", img: "soup" }, { ky: "Лагман", en: "Laghman", img: "laghman" }],
+          dinner:    [{ ky: "Жашылча шорпосу", en: "Vegetable Soup", img: "soup" }, { ky: "Кеспе / Тефтели", en: "Noodles / Meatballs", img: "meat" }],
+          snack2:    [{ ky: "Конфет / Печенье", en: "Sweets / Cookies", img: "cake" }]
+        },
+        sat: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Сууга бышкан жумуртка", en: "Boiled Egg", img: "egg" }],
+          snack1:    [{ ky: "Пирог повидло менен", en: "Jam Pie", img: "cake" }],
+          lunch:     [{ ky: "Тоок эти менен шорпо", en: "Chicken Soup", img: "soup" }, { ky: "Гуйру лагман", en: "Guyru Laghman", img: "laghman" }],
+          dinner:    [{ ky: "Жупка", en: "Zhupka", img: "meat" }, { ky: "Гречка куурулган эт менен", en: "Buckwheat with Roast Beef", img: "meat" }],
+          snack2:    [{ ky: "Ватрушка творог менен", en: "Cottage Cheese Bun", img: "pastry" }]
+        },
+        sun: {
+          breakfast: [{ ky: "Картошка сыр, жумуртка менен", en: "Baked Potatoes with Cheese & Egg", img: "omelet" }],
+          snack1:    [{ ky: "Таттуу токоч какао менен", en: "Cocoa Sweet Bun", img: "pastry" }],
+          lunch:     [{ ky: "Горох шорпосу", en: "Pea Soup", img: "soup" }, { ky: "Гуляш макарон менен", en: "Beef Goulash with Pasta", img: "meat" }],
+          dinner:    [{ ky: "Чоң эне шорпосу", en: "Grandma's Soup", img: "soup" }, { ky: "Фрикасе", en: "Chicken Fricassee", img: "meat" }],
+          snack2:    [{ ky: "Пирожки картошка менен", en: "Potato Pirozhki", img: "pastry" }]
+        }
+      },
+      2: {
+        mon: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Запеканка жашылча менен", en: "Vegetable Casserole", img: "omelet" }],
+          snack1:    [{ ky: "Таттуу токоч быштак менен", en: "Cottage Cheese Bun", img: "pastry" }],
+          lunch:     [{ ky: "Казан шорпосу", en: "Kazan Soup", img: "soup" }, { ky: "Кытайча эт күрүч менен", en: "Chinese-Style Beef with Rice", img: "plov" }],
+          dinner:    [{ ky: "Сыр шорпосу фрикаделька менен", en: "Cheese Soup with Meatballs", img: "soup" }, { ky: "Спагетти", en: "Spaghetti", img: "laghman" }],
+          snack2:    [{ ky: "Самсы эт жашылча менен", en: "Meat & Veggie Samsa", img: "pastry" }]
+        },
+        tue: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Сууга бышкан жумуртка", en: "Boiled Egg", img: "egg" }],
+          snack1:    [{ ky: "Кекс алма менен", en: "Apple Muffin", img: "cake" }],
+          lunch:     [{ ky: "Күрүч шорпосу", en: "Rice Soup", img: "soup" }, { ky: "Вермишель уй эти менен", en: "Vermicelli with Beef", img: "laghman" }],
+          dinner:    [{ ky: "Суп «Ялла»", en: "Yalla Soup", img: "soup" }, { ky: "Тоок эти жашылча менен", en: "Chicken with Vegetables", img: "meat" }],
+          snack2:    [{ ky: "Пирожки картошка менен", en: "Potato Pirozhki", img: "pastry" }]
+        },
+        wed: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Лаваш сыр, жашылча менен", en: "Cheese & Veggie Lavash", img: "pastry" }],
+          snack1:    [{ ky: "Таттуу токоч какао менен", en: "Cocoa Sweet Bun", img: "pastry" }],
+          lunch:     [{ ky: "Жашылча шорпосу", en: "Vegetable Soup", img: "soup" }, { ky: "Палоо эт менен", en: "Beef Plov", img: "plov" }],
+          dinner:    [{ ky: "Жупка", en: "Zhupka", img: "meat" }, { ky: "Гречка гуляш менен", en: "Buckwheat with Goulash", img: "meat" }],
+          snack2:    [{ ky: "Булочка сгущенка менен", en: "Condensed Milk Bun", img: "pastry" }]
+        },
+        thu: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Быштак десертный", en: "Sweet Cottage Cheese", img: "cake" }],
+          snack1:    [{ ky: "Шарлотка алма менен", en: "Apple Charlotte Pie", img: "cake" }],
+          lunch:     [{ ky: "Мампар", en: "Mampar Soup", img: "soup" }, { ky: "Булгур котлет менен", en: "Bulgur with Cutlet", img: "meat" }],
+          dinner:    [{ ky: "Төө буурчак шорпосу", en: "Bean Soup", img: "soup" }, { ky: "Оромо", en: "Oromo", img: "pastry" }],
+          snack2:    [{ ky: "Момпосуй, таттуу токоч", en: "Sweets & Sweet Bun", img: "cake" }]
+        },
+        fri: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Хачапури", en: "Khachapuri", img: "pastry" }],
+          snack1:    [{ ky: "Ревани", en: "Revani Cake", img: "cake" }],
+          lunch:     [{ ky: "«Гарками» шорпосу", en: "Garkami Soup", img: "soup" }, { ky: "Түрк палоосу", en: "Turkish Plov", img: "plov" }],
+          dinner:    [{ ky: "Кытай шорпосу", en: "Chinese Soup", img: "soup" }, { ky: "Куурдак эт менен", en: "Kuurdak (Fried Meat)", img: "meat" }],
+          snack2:    [{ ky: "Погача (токоч)", en: "Pogacha Bun", img: "pastry" }]
+        },
+        sat: {
+          breakfast: [{ ky: "Ботко", en: "Porridge", img: "porridge" }, { ky: "Лаваш картошка менен", en: "Potato Lavash", img: "pastry" }],
+          snack1:    [{ ky: "Сочинский (быштак менен)", en: "Sochinsky Pastry", img: "cake" }],
+          lunch:     [{ ky: "Эт шорпосу", en: "Meat Soup", img: "soup" }, { ky: "Гуйру лагман эт менен", en: "Guyru Laghman with Beef", img: "laghman" }],
+          dinner:    [{ ky: "Ак буурчак шорпосу", en: "White Bean Soup", img: "soup" }, { ky: "Бифстроганов күрүч менен", en: "Beef Stroganoff with Rice", img: "plov" }],
+          snack2:    [{ ky: "Пицца фарш менен", en: "Minced Meat Pizza", img: "pastry" }]
+        },
+        sun: {
+          breakfast: [{ ky: "Омлет помидор кошулган", en: "Tomato Omelet", img: "omelet" }, { ky: "Быштак десертный", en: "Sweet Cottage Cheese", img: "cake" }],
+          snack1:    [{ ky: "Печенье", en: "Cookies", img: "pastry" }],
+          lunch:     [{ ky: "Чечевица шорпосу", en: "Lentil Soup", img: "soup" }, { ky: "Гуляш макарон менен", en: "Goulash with Pasta", img: "meat" }],
+          dinner:    [{ ky: "Чоң эне шорпосу", en: "Grandma's Soup", img: "soup" }, { ky: "Рагу тоок эти менен", en: "Chicken Stew (Ragout)", img: "meat" }],
+          snack2:    [{ ky: "Рулет мак кошулган", en: "Poppy Seed Roll", img: "pastry" }]
+        }
+      }
+    };
+
+    let state = JSON.parse(localStorage.getItem("akylman_cloud_cache") || "null") || {
+      menu: DEFAULT_MENU,
+      images: DEFAULT_IMAGES
+    };
+
+    let isAdmin = false;
+    let lang = localStorage.getItem("akylman_lang") || "ky";
+    let theme = localStorage.getItem("akylman_theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    const ANCHOR_WEEK2_MONDAY = new Date(2026, 11, 7, 0, 0, 0);
+    const MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
+
+    function getAutoWeek(date = new Date()) {
+      const localDayStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const diffMs = localDayStart - ANCHOR_WEEK2_MONDAY;
+      const weeksPassed = Math.floor(diffMs / MS_PER_WEEK);
+      return (((weeksPassed % 2) + 2) % 2 === 0) ? 2 : 1;
+    }
+
+    function getTodayIndex() {
+      const jsDay = new Date().getDay();
+      return jsDay === 0 ? 6 : jsDay - 1;
+    }
+
+    function getWeekDates(baseDate = new Date()) {
+      const todayIdx = getTodayIndex();
+      const monday = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() - todayIdx);
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return d;
+      });
+    }
+
+    let selectedDayIdx = getTodayIndex();
+
+    function toMinutes(timeStr) {
+      const [h, m] = timeStr.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getImgUrl(imgKeyOrData) {
+      if (!imgKeyOrData) return state.images.meat;
+      if (imgKeyOrData.startsWith("http") || imgKeyOrData.startsWith("data:")) return imgKeyOrData;
+      return state.images[imgKeyOrData] || state.images.meat;
+    }
+
+    // Сжатие до 500px WebP (идеально для iPad, вес ~14-22 КБ, хранится прямо в Firestore)
+    async function compressTo500pxWebP(file) {
+      const bitmap = await createImageBitmap(file);
+      const maxDim = 500;
+      let { width, height } = bitmap;
+      if (width > maxDim || height > maxDim) {
+        if (width >= height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      return canvas.toDataURL("image/webp", 0.80);
+    }
+
+    function updateDbSizeIndicator() {
+      const el = document.getElementById("dbSizeInfo");
+      if (!el) return;
+      const bytes = new Blob([JSON.stringify(state)]).size;
+      const kb = Math.round(bytes / 1024);
+      el.textContent = `База Firestore: ~${kb} КБ / 1000 КБ`;
+    }
+
+    async function loadCloudData() {
+      try {
+        const snap = await getDoc(doc(db, "canteen", "main"));
+        if (snap.exists()) {
+          state = snap.data();
+          localStorage.setItem("akylman_cloud_cache", JSON.stringify(state));
+          render();
+        }
+      } catch (e) {
+        console.warn("Cache mode:", e);
+      }
+    }
+
+    window.saveMenuToCloud = async function () {
+      const btn = document.getElementById("saveBtn");
+      const bytes = new Blob([JSON.stringify(state)]).size;
+      if (bytes > 980 * 1024) {
+        alert("Превышен лимит 1 МБ на документ Firestore. Попробуй переиспользовать одинаковые фото для похожих блюд.");
+        return;
+      }
+      btn.textContent = "Сохранение...";
+      try {
+        await setDoc(doc(db, "canteen", "main"), state);
+        localStorage.setItem("akylman_cloud_cache", JSON.stringify(state));
+        updateDbSizeIndicator();
+        btn.textContent = "Сохранено ✓";
+        setTimeout(() => (btn.textContent = "Сохранить"), 1800);
+      } catch (e) {
+        alert("Ошибка сохранения (проверь Rules в Firestore): " + e.message);
+        btn.textContent = "Сохранить";
+      }
+    };
+
+    window.handlePhotoUpload = async function (event, week, dayKey, slotId, dishIdx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const label = event.target.parentElement;
+      label.textContent = "Сжатие...";
+      try {
+        const dataUrl = await compressTo500pxWebP(file);
+        const dish = state.menu[week][dayKey][slotId][dishIdx];
+
+        if (dish.img === "porridge") {
+          state.images.porridge = dataUrl;
+        } else {
+          dish.img = dataUrl;
+        }
+        await window.saveMenuToCloud();
+        render();
+      } catch (e) {
+        alert("Ошибка обработки фото: " + e.message);
+        label.textContent = "Фото";
+      }
+    };
+
+    window.updateDishText = function (week, dayKey, slotId, dishIdx, field, value) {
+      state.menu[week][dayKey][slotId][dishIdx][field] = value;
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      isAdmin = Boolean(user);
+      document.getElementById("adminBar").style.display = isAdmin ? "flex" : "none";
+      document.getElementById("openAdminBtn").style.display = isAdmin ? "none" : "inline";
+      updateDbSizeIndicator();
+      render();
+    });
+
+    window.openLoginModal = () => document.getElementById("loginModal").classList.add("open");
+    window.closeLoginModal = () => document.getElementById("loginModal").classList.remove("open");
+
+    window.loginAdmin = async function () {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeLoginModal();
+      } catch (e) {
+        document.getElementById("loginError").textContent = "Неверный email или пароль";
+      }
+    };
+
+    window.logoutAdmin = () => signOut(auth);
+
+    window.toggleTheme = function () {
+      theme = theme === "dark" ? "light" : "dark";
+      localStorage.setItem("akylman_theme", theme);
+      applyTheme();
+    };
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    window.toggleLang = function () {
+      lang = lang === "ky" ? "en" : "ky";
+      localStorage.setItem("akylman_lang", lang);
+      render();
+    };
+
+    window.selectDay = function (idx) {
+      selectedDayIdx = idx;
+      render();
+    };
+
+    function formatDiff(mins, t) {
+      if (mins <= 0) return t.now;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return t.inHoursMins(h, m);
+      if (h > 0) return t.inHours(h);
+      return t.inMins(m);
+    }
+
+    function getLiveMealStatus(activeWeek) {
+      const t = UI[lang];
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayIdx = getTodayIndex();
+      const todayKey = t.days[todayIdx].key;
+
+      for (let i = 0; i < MEAL_SLOTS.length; i++) {
+        const slot = MEAL_SLOTS[i];
+        const start = toMinutes(slot.start);
+        const end = toMinutes(slot.end);
+
+        if (nowMins >= start && nowMins <= end) {
+          return {
+            status: "now",
+            dayName: t.days[todayIdx].full,
+            mealName: t.meals[slot.id],
+            dishes: state.menu[activeWeek][todayKey][slot.id],
+            timeLabel: `${slot.start} – ${slot.end}`
+          };
+        }
+
+        if (nowMins < start) {
+          return {
+            status: "next",
+            dayName: t.days[todayIdx].full,
+            mealName: t.meals[slot.id],
+            dishes: state.menu[activeWeek][todayKey][slot.id],
+            timeLabel: `${slot.start} (${formatDiff(start - nowMins, t)})`
+          };
+        }
+      }
+
+      const isSunday = todayIdx === 6;
+      const nextDayIdx = isSunday ? 0 : todayIdx + 1;
+      const nextWeek = isSunday ? (activeWeek === 1 ? 2 : 1) : activeWeek;
+      const firstSlot = MEAL_SLOTS[0];
+
+      return {
+        status: "tomorrow",
+        dayName: `${t.tomorrow} (${t.days[nextDayIdx].full})`,
+        mealName: t.meals[firstSlot.id],
+        dishes: state.menu[nextWeek][t.days[nextDayIdx].key][firstSlot.id],
+        timeLabel: firstSlot.start
+      };
+    }
+
+    function render() {
+      const t = UI[lang];
+      const now = new Date();
+      const activeWeek = getAutoWeek(now);
+      const weekDates = getWeekDates(now);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayIdx = getTodayIndex();
+
+      document.documentElement.lang = lang;
+      document.title = t.brand;
+      document.getElementById("brandTitle").textContent = t.brand;
+      document.getElementById("langBtn").textContent = t.langSwitch;
+
+      const dateStr = now.toLocaleDateString(lang === "ky" ? "ru-RU" : "en-US", { day: "numeric", month: "short" });
+      document.getElementById("clock").textContent =
+        `${t.days[todayIdx].full}, ${dateStr} • ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} • ${t.weekLabel(activeWeek)}`;
+
+      const live = getLiveMealStatus(activeWeek);
+      const badgeHTML = live.status === "now"
+        ? `<span class="badge"><span class="dot"></span>${t.nowBadge}</span>`
+        : `<span class="badge upcoming">${t.nextBadge}</span>`;
+
+      document.getElementById("hero").innerHTML = `
+        <div class="hero-meta">
+          ${badgeHTML}
+          <span class="hero-time">${live.timeLabel}</span>
+        </div>
+        <div class="hero-meal-title">${live.dayName} • ${live.mealName}</div>
+        <div class="hero-grid">
+          ${live.dishes.map(d => `
+            <div class="hero-dish-card">
+              <img class="hero-dish-img" src="${getImgUrl(d.img)}" alt="${d[lang]}" fetchpriority="high" />
+              <div class="hero-dish-name">${d[lang]}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("daysBar").innerHTML = t.days.map((d, idx) => `
+        <button class="day-btn ${idx === selectedDayIdx ? "active" : ""}" onclick="selectDay(${idx})">
+          <span>${d.short}</span>
+          <span class="date-num">${weekDates[idx].getDate()}</span>
+        </button>
+      `).join("");
+
+      const selectedDay = t.days[selectedDayIdx];
+      const selDateText = weekDates[selectedDayIdx].toLocaleDateString(lang === "ky" ? "ru-RU" : "en-US", { day: "numeric", month: "long" });
+      document.getElementById("dayLabel").textContent =
+        `${selectedDay.full}, ${selDateText} (${t.weekLabel(activeWeek)})${selectedDayIdx === todayIdx ? ` — ${t.todayTag}` : ""}`;
+
+      const dayMenu = state.menu[activeWeek][selectedDay.key];
+      document.getElementById("timeline").innerHTML = MEAL_SLOTS.map(slot => {
+        const start = toMinutes(slot.start);
+        const end = toMinutes(slot.end);
+        const isToday = selectedDayIdx === todayIdx;
+        const isPast = isToday && nowMins > end && !isAdmin;
+        const isCurrent = isToday && nowMins >= start && nowMins <= end;
+        const dishes = dayMenu[slot.id];
+
+        return `
+          <div class="meal-card ${isPast ? "past" : ""} ${isCurrent ? "highlight" : ""}">
+            <div class="meal-header">
+              <span class="meal-name">${t.meals[slot.id]}</span>
+              <span class="meal-hour">${slot.start}</span>
+            </div>
+            <div class="meal-dishes-list">
+              ${dishes.map((item, idx) => `
+                <div class="dish-row">
+                  <img class="dish-thumb" src="${getImgUrl(item.img)}" alt="${item[lang]}" loading="lazy" />
+                  <div class="dish-title">${item[lang]}</div>
+                </div>
+                ${isAdmin ? `
+                  <div class="admin-edit-box">
+                    <div class="admin-row-inputs">
+                      <input type="text" value="${item.ky}" placeholder="Кыргызча"
+                        oninput="updateDishText(${activeWeek}, '${selectedDay.key}', '${slot.id}', ${idx}, 'ky', this.value)" />
+                      <input type="text" value="${item.en}" placeholder="English"
+                        oninput="updateDishText(${activeWeek}, '${selectedDay.key}', '${slot.id}', ${idx}, 'en', this.value)" />
+                      <label class="file-label">
+                        Фото
+                        <input type="file" accept="image/*" style="display:none;"
+                          onchange="handlePhotoUpload(event, ${activeWeek}, '${selectedDay.key}', '${slot.id}', ${idx})" />
+                      </label>
+                    </div>
+                  </div>
+                ` : ""}
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    applyTheme();
+    render();
+    loadCloudData();
+    setInterval(render, 30000);
+  </script>
+</body>
+</html>
