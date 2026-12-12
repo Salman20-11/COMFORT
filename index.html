@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ашкана — Меню</title>
+  <title>Ашкана — Меню & Кезмет</title>
   <style>
     :root {
       --bg: #fafafa;
@@ -16,6 +16,10 @@
       --pill-bg: #f0f0f0;
       --active-ring: rgba(17, 17, 17, 0.08);
       --danger: #dc2626;
+      --girl-bg: rgba(236, 72, 153, 0.08);
+      --girl-text: #be185d;
+      --boy-bg: rgba(59, 130, 246, 0.08);
+      --boy-text: #1d4ed8;
     }
 
     [data-theme="dark"] {
@@ -28,6 +32,10 @@
       --accent-fg: #0c0c0c;
       --pill-bg: #222222;
       --active-ring: rgba(255, 255, 255, 0.08);
+      --girl-bg: rgba(244, 114, 182, 0.14);
+      --girl-text: #f472b6;
+      --boy-bg: rgba(96, 165, 250, 0.14);
+      --boy-text: #60a5fa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +56,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       gap: 12px;
     }
 
@@ -76,6 +84,35 @@
 
     .icon-btn:hover { border-color: var(--muted); }
     .icon-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Вкладки навигации: Меню / Дежурство */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px var(--active-ring);
+    }
 
     /* Главная карточка: Сейчас / Следующее */
     .hero {
@@ -144,6 +181,76 @@
       letter-spacing: -0.01em;
     }
 
+    /* Плашка дежурных под блюдами в Hero */
+    .hero-duty-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-duty-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .class-pill {
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .shifts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .shifts-grid { grid-template-columns: 1fr; }
+    }
+
+    .shift-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: var(--bg);
+    }
+
+    .shift-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+
+    .shift-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .shift-tag.girls { background: var(--girl-bg); color: var(--girl-text); }
+    .shift-tag.boys { background: var(--boy-bg); color: var(--boy-text); }
+    .shift-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .shift-names {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
     /* Навигация по дням */
     .section-label {
       font-size: 12px;
@@ -171,7 +278,6 @@
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -205,15 +311,9 @@
 
     .meal-name { font-size: 12px; font-weight: 500; color: var(--muted); }
     .meal-hour { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
     .meal-dishes-list { display: flex; flex-direction: column; gap: 8px; }
 
-    .dish-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .dish-row { display: flex; align-items: center; gap: 12px; }
     .dish-thumb {
       width: 52px;
       height: 52px;
@@ -222,8 +322,36 @@
       background: var(--pill-bg);
       flex-shrink: 0;
     }
-
     .dish-title { font-size: 15px; font-weight: 500; flex: 1; }
+
+    /* Вкладка дежурства (Duty Tab) */
+    .duty-day-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .duty-class-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .duty-class-big { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .duty-date-sub { font-size: 12px; color: var(--muted); }
+
+    .duty-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
 
     /* Админ панель и модалка */
     .admin-bar {
@@ -255,9 +383,9 @@
       align-items: center;
     }
 
-    input[type="text"], input[type="email"], input[type="password"] {
+    input[type="text"], input[type="email"], input[type="password"], select {
       width: 100%;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -277,11 +405,7 @@
       text-align: center;
     }
 
-    .footer-admin {
-      margin-top: 32px;
-      text-align: center;
-    }
-
+    .footer-admin { margin-top: 32px; text-align: center; }
     .footer-link {
       background: none;
       border: none;
@@ -294,7 +418,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -308,16 +432,59 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .modal h3 { font-size: 17px; }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .modal-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-tab.active { background: var(--surface); color: var(--text); }
     .error-msg { color: var(--danger); font-size: 12px; }
+
+    .pin-manager {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pin-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -333,38 +500,60 @@
       </div>
     </header>
 
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabMenuBtn" onclick="switchTab('menu')">Меню</button>
+      <button class="nav-tab" id="tabDutyBtn" onclick="switchTab('duty')">Кезмет (Дежурство)</button>
+    </div>
+
     <div class="admin-bar" id="adminBar" style="display:none;">
       <div>
-        <div style="font-weight:600;">Режим админа</div>
+        <div style="font-weight:600;" id="adminRoleTitle">Режим админа</div>
         <div id="dbSizeInfo" style="font-size:11px; color:var(--muted);">База: ~0 КБ / 1000 КБ</div>
       </div>
       <div style="display:flex; gap:6px;">
-        <button class="icon-btn primary" id="saveBtn" onclick="saveMenuToCloud()">Сохранить</button>
+        <button class="icon-btn primary" id="saveBtn" onclick="saveAllToCloud()">Сохранить</button>
         <button class="icon-btn" onclick="logoutAdmin()">Выйти</button>
       </div>
     </div>
 
-    <section class="hero" id="hero"></section>
+    <!-- ВКЛАДКА 1: МЕНЮ -->
+    <div id="menuView">
+      <section class="hero" id="hero"></section>
+      <div class="section-label" id="dayLabel">Күндүн менюсу</div>
+      <div class="days-bar" id="daysBar"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
 
-    <div class="section-label" id="dayLabel">Күндүн менюсу</div>
-    <div class="days-bar" id="daysBar"></div>
-    <div class="timeline" id="timeline"></div>
+    <!-- ВКЛАДКА 2: КЕЗМЕТ (ДЕЖУРСТВО) -->
+    <div id="dutyView" style="display:none;"></div>
 
     <div class="footer-admin">
-      <button class="footer-link" id="openAdminBtn" onclick="openLoginModal()">Редактировать меню (Админ)</button>
+      <button class="footer-link" id="openAdminBtn" onclick="openLoginModal()">Вход (Админ / Староста класса)</button>
     </div>
   </div>
 
-  <!-- Модальное окно входа админа -->
+  <!-- Модальное окно входа -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
-      <h3>Вход для администратора</h3>
-      <input type="email" id="adminEmail" placeholder="Админ Email" />
-      <input type="password" id="adminPass" placeholder="Пароль" />
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="modePrefectBtn" onclick="setLoginMode('prefect')">Староста класса</button>
+        <button class="modal-tab" id="modeSuperBtn" onclick="setLoginMode('super')">Главный админ</button>
+      </div>
+
+      <div id="prefectForm" style="display:flex; flex-direction:column; gap:10px;">
+        <select id="prefectClassSelect"></select>
+        <input type="password" id="prefectPinInput" placeholder="PIN-код класса (по умолч. 1111)" />
+      </div>
+
+      <div id="superForm" style="display:none; flex-direction:column; gap:10px;">
+        <input type="email" id="adminEmail" placeholder="Админ Email" />
+        <input type="password" id="adminPass" placeholder="Пароль" />
+      </div>
+
       <div class="error-msg" id="loginError"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="icon-btn" onclick="closeLoginModal()">Отмена</button>
-        <button class="icon-btn primary" onclick="loginAdmin()">Войти</button>
+        <button class="icon-btn primary" onclick="submitLogin()">Войти</button>
       </div>
     </div>
   </div>
@@ -388,15 +577,75 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // 14 классов по кругу (без 11-C)
+    const CLASSES = [
+      "7-A", "7-B", "7-C",
+      "8-A", "8-B", "8-C",
+      "9-A", "9-B", "9-C",
+      "10-A", "10-B", "10-C",
+      "11-A", "11-B"
+    ];
+
+    // Опорная дата: 12 декабря 2026 года дежурит 10-A (индекс 9)
+    const ANCHOR_DUTY_DATE = new Date(2026, 11, 12, 0, 0, 0);
+    const ANCHOR_CLASS_IDX = 9; // 10-A
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    function getDutyClassForDate(date = new Date()) {
+      const targetDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const daysDiff = Math.round((targetDay - ANCHOR_DUTY_DATE) / MS_PER_DAY);
+      const idx = (((ANCHOR_CLASS_IDX + daysDiff) % CLASSES.length) + CLASSES.length) % CLASSES.length;
+      return CLASSES[idx];
+    }
+
+    function createEmptyClassDuty() {
+      return {
+        breakfast: {
+          shift1Time: "07:30–07:55",
+          girls: ["", "", "", ""],
+          shift2Time: "07:55–08:20",
+          boys: ["", "", "", ""]
+        },
+        lunch: {
+          shift1Time: "13:00–13:25",
+          girls: ["", "", "", ""],
+          shift2Time: "13:25–13:50",
+          boys: ["", "", "", ""]
+        },
+        dinner: {
+          shift1Time: "18:00–18:25",
+          girls: ["", "", "", ""],
+          shift2Time: "18:25–18:50",
+          boys: ["", "", "", ""]
+        }
+      };
+    }
+
+    function buildDefaultDutyState() {
+      const classesData = {};
+      const pins = {};
+      CLASSES.forEach(cls => {
+        classesData[cls] = createEmptyClassDuty();
+        pins[cls] = "1111";
+      });
+      return { classes: classesData, pins };
+    }
+
     const UI = {
       ky: {
         brand: "Ашкана • Меню",
+        tabMenu: "Меню",
+        tabDuty: "Кезмет",
         langSwitch: "ENG",
         nowBadge: "Азыр берилип жатат",
         nextBadge: "Кийинки тамак",
         tomorrow: "Эртең",
         todayTag: "Бүгүн",
         weekLabel: (w) => `${w}-жума`,
+        dutyTitle: "Кезметчи класс",
+        girlsShift: "1-нөөмөт (Кыздар)",
+        boysShift: "2-нөөмөт (Балдар)",
+        notFilled: "Тизме али жазыла элек",
         now: "азыр",
         inHoursMins: (h, m) => `${h} саат ${m} мүн. кийин`,
         inHours: (h) => `${h} сааттан кийин`,
@@ -420,12 +669,18 @@
       },
       en: {
         brand: "Canteen • Menu",
+        tabMenu: "Menu",
+        tabDuty: "Duty Roster",
         langSwitch: "КЫР",
         nowBadge: "Serving now",
         nextBadge: "Up next",
         tomorrow: "Tomorrow",
         todayTag: "Today",
         weekLabel: (w) => `Week ${w}`,
+        dutyTitle: "On Duty Class",
+        girlsShift: "Shift 1 (Girls)",
+        boysShift: "Shift 2 (Boys)",
+        notFilled: "Not assigned yet",
         now: "now",
         inHoursMins: (h, m) => `in ${h}h ${m}m`,
         inHours: (h) => `in ${h}h`,
@@ -450,11 +705,11 @@
     };
 
     const MEAL_SLOTS = [
-      { id: "breakfast", start: "07:30", end: "09:00" },
-      { id: "snack1",    start: "10:30", end: "11:15" },
-      { id: "lunch",     start: "12:30", end: "14:00" },
-      { id: "dinner",    start: "18:00", end: "19:30" },
-      { id: "snack2",    start: "20:30", end: "21:30" }
+      { id: "breakfast", start: "07:30", end: "09:00", hasDuty: true },
+      { id: "snack1",    start: "10:30", end: "11:15", hasDuty: false },
+      { id: "lunch",     start: "12:30", end: "14:00", hasDuty: true },
+      { id: "dinner",    start: "18:00", end: "19:30", hasDuty: true },
+      { id: "snack2",    start: "20:30", end: "21:30", hasDuty: false }
     ];
 
     const DEFAULT_IMAGES = {
@@ -574,12 +829,19 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem("akylman_cloud_cache") || "null") || {
+    let menuState = JSON.parse(localStorage.getItem("akylman_cloud_cache") || "null") || {
       menu: DEFAULT_MENU,
       images: DEFAULT_IMAGES
     };
 
-    let isAdmin = false;
+    let dutyState = JSON.parse(localStorage.getItem("akylman_duty_cache") || "null") || buildDefaultDutyState();
+
+    // Роль: null | { type: 'super' } | { type: 'prefect', className: '10-A' }
+    let adminRole = JSON.parse(sessionStorage.getItem("akylman_prefect_role") || "null");
+    let currentTab = "menu";
+    let dutyDayOffset = 0; // 0 = сегодня, 1 = завтра, -1 = вчера
+    let loginMode = "prefect";
+
     let lang = localStorage.getItem("akylman_lang") || "ky";
     let theme = localStorage.getItem("akylman_theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -617,12 +879,11 @@
     }
 
     function getImgUrl(imgKeyOrData) {
-      if (!imgKeyOrData) return state.images.meat;
+      if (!imgKeyOrData) return menuState.images.meat;
       if (imgKeyOrData.startsWith("http") || imgKeyOrData.startsWith("data:")) return imgKeyOrData;
-      return state.images[imgKeyOrData] || state.images.meat;
+      return menuState.images[imgKeyOrData] || menuState.images.meat;
     }
 
-    // Сжатие до 500px WebP (идеально для iPad, вес ~14-22 КБ, хранится прямо в Firestore)
     async function compressTo500pxWebP(file) {
       const bitmap = await createImageBitmap(file);
       const maxDim = 500;
@@ -647,35 +908,58 @@
     function updateDbSizeIndicator() {
       const el = document.getElementById("dbSizeInfo");
       if (!el) return;
-      const bytes = new Blob([JSON.stringify(state)]).size;
+      const bytes = new Blob([JSON.stringify(menuState)]).size;
       const kb = Math.round(bytes / 1024);
-      el.textContent = `База Firestore: ~${kb} КБ / 1000 КБ`;
+      el.textContent = adminRole?.type === "super"
+        ? `База меню: ~${kb} КБ / 1000 КБ`
+        : `Редактирование класса ${adminRole?.className || ""}`;
     }
 
     async function loadCloudData() {
       try {
-        const snap = await getDoc(doc(db, "canteen", "main"));
-        if (snap.exists()) {
-          state = snap.data();
-          localStorage.setItem("akylman_cloud_cache", JSON.stringify(state));
-          render();
+        const [menuSnap, dutySnap] = await Promise.all([
+          getDoc(doc(db, "canteen", "main")),
+          getDoc(doc(db, "canteen", "duty"))
+        ]);
+        if (menuSnap.exists()) {
+          menuState = menuSnap.data();
+          localStorage.setItem("akylman_cloud_cache", JSON.stringify(menuState));
         }
+        if (dutySnap.exists()) {
+          const remoteDuty = dutySnap.data();
+          CLASSES.forEach(cls => {
+            if (!remoteDuty.classes[cls]) remoteDuty.classes[cls] = createEmptyClassDuty();
+            if (!remoteDuty.pins[cls]) remoteDuty.pins[cls] = "1111";
+          });
+          dutyState = remoteDuty;
+          localStorage.setItem("akylman_duty_cache", JSON.stringify(dutyState));
+        }
+        render();
       } catch (e) {
         console.warn("Cache mode:", e);
       }
     }
 
-    window.saveMenuToCloud = async function () {
+    window.saveAllToCloud = async function () {
       const btn = document.getElementById("saveBtn");
-      const bytes = new Blob([JSON.stringify(state)]).size;
-      if (bytes > 980 * 1024) {
-        alert("Превышен лимит 1 МБ на документ Firestore. Попробуй переиспользовать одинаковые фото для похожих блюд.");
-        return;
-      }
       btn.textContent = "Сохранение...";
       try {
-        await setDoc(doc(db, "canteen", "main"), state);
-        localStorage.setItem("akylman_cloud_cache", JSON.stringify(state));
+        if (adminRole?.type === "super") {
+          const bytes = new Blob([JSON.stringify(menuState)]).size;
+          if (bytes > 980 * 1024) {
+            alert("Превышен лимит 1 МБ на документ меню.");
+            btn.textContent = "Сохранить";
+            return;
+          }
+          await Promise.all([
+            setDoc(doc(db, "canteen", "main"), menuState),
+            setDoc(doc(db, "canteen", "duty"), dutyState)
+          ]);
+          localStorage.setItem("akylman_cloud_cache", JSON.stringify(menuState));
+        } else if (adminRole?.type === "prefect") {
+          await setDoc(doc(db, "canteen", "duty"), dutyState);
+        }
+        localStorage.setItem("akylman_duty_cache", JSON.stringify(dutyState));
         updateDbSizeIndicator();
         btn.textContent = "Сохранено ✓";
         setTimeout(() => (btn.textContent = "Сохранить"), 1800);
@@ -692,14 +976,13 @@
       label.textContent = "Сжатие...";
       try {
         const dataUrl = await compressTo500pxWebP(file);
-        const dish = state.menu[week][dayKey][slotId][dishIdx];
-
+        const dish = menuState.menu[week][dayKey][slotId][dishIdx];
         if (dish.img === "porridge") {
-          state.images.porridge = dataUrl;
+          menuState.images.porridge = dataUrl;
         } else {
           dish.img = dataUrl;
         }
-        await window.saveMenuToCloud();
+        await window.saveAllToCloud();
         render();
       } catch (e) {
         alert("Ошибка обработки фото: " + e.message);
@@ -708,32 +991,119 @@
     };
 
     window.updateDishText = function (week, dayKey, slotId, dishIdx, field, value) {
-      state.menu[week][dayKey][slotId][dishIdx][field] = value;
+      menuState.menu[week][dayKey][slotId][dishIdx][field] = value;
     };
 
+    window.updateDutyStudent = function (cls, slotId, group, idx, value) {
+      dutyState.classes[cls][slotId][group][idx] = value;
+    };
+
+    window.updateShiftTime = function (cls, slotId, field, value) {
+      dutyState.classes[cls][slotId][field] = value;
+    };
+
+    window.updateClassPin = function (cls, value) {
+      dutyState.pins[cls] = value.trim() || "1111";
+    };
+
+    // Авторизация: Главный админ (Firebase Auth) или Староста (PIN)
     onAuthStateChanged(auth, (user) => {
-      isAdmin = Boolean(user);
-      document.getElementById("adminBar").style.display = isAdmin ? "flex" : "none";
-      document.getElementById("openAdminBtn").style.display = isAdmin ? "none" : "inline";
-      updateDbSizeIndicator();
+      if (user) {
+        adminRole = { type: "super" };
+        sessionStorage.removeItem("akylman_prefect_role");
+      } else if (adminRole?.type === "super") {
+        adminRole = null;
+      }
+      syncAdminUI();
       render();
     });
 
-    window.openLoginModal = () => document.getElementById("loginModal").classList.add("open");
+    function syncAdminUI() {
+      const bar = document.getElementById("adminBar");
+      const openBtn = document.getElementById("openAdminBtn");
+      const roleTitle = document.getElementById("adminRoleTitle");
+
+      if (adminRole) {
+        bar.style.display = "flex";
+        openBtn.style.display = "none";
+        roleTitle.textContent = adminRole.type === "super"
+          ? "Главный админ (Меню + Все классы)"
+          : `Староста класса ${adminRole.className}`;
+        updateDbSizeIndicator();
+      } else {
+        bar.style.display = "none";
+        openBtn.style.display = "inline";
+      }
+    }
+
+    window.openLoginModal = function () {
+      const sel = document.getElementById("prefectClassSelect");
+      sel.innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("loginModal").classList.add("open");
+    };
+
     window.closeLoginModal = () => document.getElementById("loginModal").classList.remove("open");
 
-    window.loginAdmin = async function () {
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        closeLoginModal();
-      } catch (e) {
-        document.getElementById("loginError").textContent = "Неверный email или пароль";
+    window.setLoginMode = function (mode) {
+      loginMode = mode;
+      document.getElementById("modePrefectBtn").classList.toggle("active", mode === "prefect");
+      document.getElementById("modeSuperBtn").classList.toggle("active", mode === "super");
+      document.getElementById("prefectForm").style.display = mode === "prefect" ? "flex" : "none";
+      document.getElementById("superForm").style.display = mode === "super" ? "flex" : "none";
+      document.getElementById("loginError").textContent = "";
+    };
+
+    window.submitLogin = async function () {
+      const errEl = document.getElementById("loginError");
+      if (loginMode === "super") {
+        const email = document.getElementById("adminEmail").value.trim();
+        const pass = document.getElementById("adminPass").value;
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          closeLoginModal();
+        } catch (e) {
+          errEl.textContent = "Неверный email или пароль главного админа";
+        }
+      } else {
+        const cls = document.getElementById("prefectClassSelect").value;
+        const pin = document.getElementById("prefectPinInput").value.trim();
+        const validPin = dutyState.pins[cls] || "1111";
+        if (pin === validPin) {
+          adminRole = { type: "prefect", className: cls };
+          sessionStorage.setItem("akylman_prefect_role", JSON.stringify(adminRole));
+          syncAdminUI();
+          closeLoginModal();
+          switchTab("duty");
+        } else {
+          errEl.textContent = `Неверный PIN-код для класса ${cls}`;
+        }
       }
     };
 
-    window.logoutAdmin = () => signOut(auth);
+    window.logoutAdmin = async function () {
+      if (adminRole?.type === "super") {
+        await signOut(auth);
+      }
+      adminRole = null;
+      sessionStorage.removeItem("akylman_prefect_role");
+      syncAdminUI();
+      render();
+    };
+
+    window.switchTab = function (tab) {
+      currentTab = tab;
+      document.getElementById("tabMenuBtn").classList.toggle("active", tab === "menu");
+      document.getElementById("tabDutyBtn").classList.toggle("active", tab === "duty");
+      document.getElementById("menuView").style.display = tab === "menu" ? "block" : "none";
+      document.getElementById("dutyView").style.display = tab === "duty" ? "block" : "none";
+      render();
+    };
+
+    window.shiftDutyDay = function (delta) {
+      dutyDayOffset += delta;
+      render();
+    };
 
     window.toggleTheme = function () {
       theme = theme === "dark" ? "light" : "dark";
@@ -766,6 +1136,43 @@
       return t.inMins(m);
     }
 
+    function formatNamesList(arr, t) {
+      const clean = arr.map(s => s.trim()).filter(Boolean);
+      return clean.length ? clean.join(", ") : `<span style="color:var(--muted); font-weight:400;">${t.notFilled}</span>`;
+    }
+
+    function renderHeroDutyBlock(slotId, targetDate) {
+      if (!["breakfast", "lunch", "dinner"].includes(slotId)) return "";
+      const t = UI[lang];
+      const dutyClass = getDutyClassForDate(targetDate);
+      const dutySlot = dutyState.classes[dutyClass]?.[slotId] || createEmptyClassDuty()[slotId];
+
+      return `
+        <div class="hero-duty-box">
+          <div class="hero-duty-header">
+            <span style="color:var(--muted);">${t.dutyTitle}</span>
+            <span class="class-pill">${dutyClass}</span>
+          </div>
+          <div class="shifts-grid">
+            <div class="shift-card">
+              <div class="shift-top">
+                <span class="shift-tag girls">${t.girlsShift}</span>
+                <span class="shift-time">${dutySlot.shift1Time}</span>
+              </div>
+              <div class="shift-names">${formatNamesList(dutySlot.girls, t)}</div>
+            </div>
+            <div class="shift-card">
+              <div class="shift-top">
+                <span class="shift-tag boys">${t.boysShift}</span>
+                <span class="shift-time">${dutySlot.shift2Time}</span>
+              </div>
+              <div class="shift-names">${formatNamesList(dutySlot.boys, t)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function getLiveMealStatus(activeWeek) {
       const t = UI[lang];
       const now = new Date();
@@ -781,9 +1188,11 @@
         if (nowMins >= start && nowMins <= end) {
           return {
             status: "now",
+            slotId: slot.id,
+            targetDate: now,
             dayName: t.days[todayIdx].full,
             mealName: t.meals[slot.id],
-            dishes: state.menu[activeWeek][todayKey][slot.id],
+            dishes: menuState.menu[activeWeek][todayKey][slot.id],
             timeLabel: `${slot.start} – ${slot.end}`
           };
         }
@@ -791,9 +1200,11 @@
         if (nowMins < start) {
           return {
             status: "next",
+            slotId: slot.id,
+            targetDate: now,
             dayName: t.days[todayIdx].full,
             mealName: t.meals[slot.id],
-            dishes: state.menu[activeWeek][todayKey][slot.id],
+            dishes: menuState.menu[activeWeek][todayKey][slot.id],
             timeLabel: `${slot.start} (${formatDiff(start - nowMins, t)})`
           };
         }
@@ -803,14 +1214,122 @@
       const nextDayIdx = isSunday ? 0 : todayIdx + 1;
       const nextWeek = isSunday ? (activeWeek === 1 ? 2 : 1) : activeWeek;
       const firstSlot = MEAL_SLOTS[0];
+      const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
       return {
         status: "tomorrow",
+        slotId: firstSlot.id,
+        targetDate: tomorrowDate,
         dayName: `${t.tomorrow} (${t.days[nextDayIdx].full})`,
         mealName: t.meals[firstSlot.id],
-        dishes: state.menu[nextWeek][t.days[nextDayIdx].key][firstSlot.id],
+        dishes: menuState.menu[nextWeek][t.days[nextDayIdx].key][firstSlot.id],
         timeLabel: firstSlot.start
       };
+    }
+
+    function renderDutyTab() {
+      const t = UI[lang];
+      const now = new Date();
+      const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dutyDayOffset);
+      const activeClass = getDutyClassForDate(targetDate);
+      const classDuty = dutyState.classes[activeClass] || createEmptyClassDuty();
+
+      const dateStr = targetDate.toLocaleDateString(lang === "ky" ? "ru-RU" : "en-US", {
+        weekday: "long", day: "numeric", month: "long"
+      });
+
+      const canEditThisClass = adminRole?.type === "super" ||
+        (adminRole?.type === "prefect" && adminRole.className === activeClass);
+
+      const slotsList = [
+        { id: "breakfast", time: "07:30" },
+        { id: "lunch", time: "12:30" },
+        { id: "dinner", time: "18:00" }
+      ];
+
+      let pinManagerHTML = "";
+      if (adminRole?.type === "super") {
+        pinManagerHTML = `
+          <div class="pin-manager">
+            <div style="font-size:13px; font-weight:600;">PIN-коды старост (для входа классов)</div>
+            <div class="pin-grid">
+              ${CLASSES.map(cls => `
+                <div class="pin-item">
+                  <span style="min-width:36px;">${cls}:</span>
+                  <input type="text" maxlength="8" value="${dutyState.pins[cls] || "1111"}"
+                    oninput="updateClassPin('${cls}', this.value)" />
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("dutyView").innerHTML = `
+        ${pinManagerHTML}
+        <div class="duty-day-nav">
+          <button class="icon-btn" onclick="shiftDutyDay(-1)">←</button>
+          <div class="duty-class-hero">
+            <div class="duty-class-big">${activeClass}</div>
+            <div class="duty-date-sub">${dateStr}${dutyDayOffset === 0 ? ` • ${t.todayTag}` : ""}</div>
+          </div>
+          <button class="icon-btn" onclick="shiftDutyDay(1)">→</button>
+        </div>
+
+        <div class="timeline">
+          ${slotsList.map(s => {
+            const dSlot = classDuty[s.id];
+            return `
+              <div class="meal-card">
+                <div class="meal-header">
+                  <span class="meal-name">${t.meals[s.id]}</span>
+                  <span class="meal-hour">${s.time}</span>
+                </div>
+
+                <div class="shifts-grid">
+                  <div class="shift-card">
+                    <div class="shift-top">
+                      <span class="shift-tag girls">${t.girlsShift}</span>
+                      <span class="shift-time">${dSlot.shift1Time}</span>
+                    </div>
+                    ${canEditThisClass ? `
+                      <input type="text" value="${dSlot.shift1Time}" style="margin-bottom:6px; font-size:11px;"
+                        oninput="updateShiftTime('${activeClass}', '${s.id}', 'shift1Time', this.value)" />
+                      <div class="duty-inputs-grid">
+                        ${dSlot.girls.map((name, idx) => `
+                          <input type="text" placeholder="Девочка ${idx + 1}" value="${name}"
+                            oninput="updateDutyStudent('${activeClass}', '${s.id}', 'girls', ${idx}, this.value)" />
+                        `).join("")}
+                      </div>
+                    ` : `
+                      <div class="shift-names">${formatNamesList(dSlot.girls, t)}</div>
+                    `}
+                  </div>
+
+                  <div class="shift-card">
+                    <div class="shift-top">
+                      <span class="shift-tag boys">${t.boysShift}</span>
+                      <span class="shift-time">${dSlot.shift2Time}</span>
+                    </div>
+                    ${canEditThisClass ? `
+                      <input type="text" value="${dSlot.shift2Time}" style="margin-bottom:6px; font-size:11px;"
+                        oninput="updateShiftTime('${activeClass}', '${s.id}', 'shift2Time', this.value)" />
+                      <div class="duty-inputs-grid">
+                        ${dSlot.boys.map((name, idx) => `
+                          <input type="text" placeholder="Парень ${idx + 1}" value="${name}"
+                            oninput="updateDutyStudent('${activeClass}', '${s.id}', 'boys', ${idx}, this.value)" />
+                        `).join("")}
+                      </div>
+                    ` : `
+                      <div class="shift-names">${formatNamesList(dSlot.boys, t)}</div>
+                    `}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
 
     function render() {
@@ -820,15 +1339,23 @@
       const weekDates = getWeekDates(now);
       const nowMins = now.getHours() * 60 + now.getMinutes();
       const todayIdx = getTodayIndex();
+      const todayDutyClass = getDutyClassForDate(now);
 
       document.documentElement.lang = lang;
       document.title = t.brand;
       document.getElementById("brandTitle").textContent = t.brand;
       document.getElementById("langBtn").textContent = t.langSwitch;
+      document.getElementById("tabMenuBtn").textContent = t.tabMenu;
+      document.getElementById("tabDutyBtn").textContent = `${t.tabDuty} (${todayDutyClass})`;
 
       const dateStr = now.toLocaleDateString(lang === "ky" ? "ru-RU" : "en-US", { day: "numeric", month: "short" });
       document.getElementById("clock").textContent =
         `${t.days[todayIdx].full}, ${dateStr} • ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} • ${t.weekLabel(activeWeek)}`;
+
+      if (currentTab === "duty") {
+        renderDutyTab();
+        return;
+      }
 
       const live = getLiveMealStatus(activeWeek);
       const badgeHTML = live.status === "now"
@@ -849,6 +1376,7 @@
             </div>
           `).join("")}
         </div>
+        ${renderHeroDutyBlock(live.slotId, live.targetDate)}
       `;
 
       document.getElementById("daysBar").innerHTML = t.days.map((d, idx) => `
@@ -863,12 +1391,13 @@
       document.getElementById("dayLabel").textContent =
         `${selectedDay.full}, ${selDateText} (${t.weekLabel(activeWeek)})${selectedDayIdx === todayIdx ? ` — ${t.todayTag}` : ""}`;
 
-      const dayMenu = state.menu[activeWeek][selectedDay.key];
+      const isSuperAdmin = adminRole?.type === "super";
+      const dayMenu = menuState.menu[activeWeek][selectedDay.key];
       document.getElementById("timeline").innerHTML = MEAL_SLOTS.map(slot => {
         const start = toMinutes(slot.start);
         const end = toMinutes(slot.end);
         const isToday = selectedDayIdx === todayIdx;
-        const isPast = isToday && nowMins > end && !isAdmin;
+        const isPast = isToday && nowMins > end && !isSuperAdmin;
         const isCurrent = isToday && nowMins >= start && nowMins <= end;
         const dishes = dayMenu[slot.id];
 
@@ -884,7 +1413,7 @@
                   <img class="dish-thumb" src="${getImgUrl(item.img)}" alt="${item[lang]}" loading="lazy" />
                   <div class="dish-title">${item[lang]}</div>
                 </div>
-                ${isAdmin ? `
+                ${isSuperAdmin ? `
                   <div class="admin-edit-box">
                     <div class="admin-row-inputs">
                       <input type="text" value="${item.ky}" placeholder="Кыргызча"
@@ -906,6 +1435,7 @@
       }).join("");
     }
 
+    syncAdminUI();
     applyTheme();
     render();
     loadCloudData();
