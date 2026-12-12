@@ -1083,7 +1083,7 @@
 
     async function compressTo500pxWebP(file) {
       const bitmap = await createImageBitmap(file);
-      const maxDim = 500;
+      const maxDim = 340;
       let { width, height } = bitmap;
       if (width > maxDim || height > maxDim) {
         if (width >= height) {
@@ -1099,9 +1099,8 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       ctx.drawImage(bitmap, 0, 0, width, height);
-      return canvas.toDataURL("image/webp", 0.80);
+      return canvas.toDataURL("image/webp", 0.68);
     }
-
     function updateDbSizeIndicator() {
       const el = document.getElementById("dbSizeInfo");
       if (!el) return;
@@ -1170,6 +1169,7 @@
       const file = event.target.files[0];
       if (!file) return;
       const label = event.target.parentElement;
+      const backupState = JSON.stringify(menuState);
       label.textContent = "Сжатие...";
       try {
         const dataUrl = await compressTo500pxWebP(file);
@@ -1179,11 +1179,19 @@
         } else {
           dish.img = dataUrl;
         }
+        const bytes = new Blob([JSON.stringify(menuState)]).size;
+        if (bytes > 980 * 1024) {
+          menuState = JSON.parse(backupState);
+          alert("Превышен лимит 1 МБ. Перезалейте пару старых фото (теперь они сжимаются в 3 раза сильнее).");
+          render();
+          return;
+        }
         await window.saveAllToCloud();
         render();
       } catch (e) {
+        menuState = JSON.parse(backupState);
         alert("Ошибка обработки фото: " + e.message);
-        label.textContent = "Фото";
+        render();
       }
     };
 
