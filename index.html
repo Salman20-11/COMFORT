@@ -57,7 +57,6 @@
       min-height: 100vh;
     }
 
-    /* Стартовый экран с плавным появлением и растворением логотипа */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -97,19 +96,13 @@
     }
 
     @keyframes splashLogoIn {
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     @keyframes splashTextIn {
-      to {
-        opacity: 0.9;
-      }
+      to { opacity: 0.9; }
     }
 
-    /* Огромный полупрозрачный логотип на заднем фоне */
     .bg-watermark {
       position: fixed;
       top: 50%;
@@ -130,18 +123,9 @@
       z-index: 1;
     }
 
-    /* Анимация плавного появления элементов */
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-        filter: blur(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
+      from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
     .animate-in {
@@ -156,22 +140,11 @@
       gap: 12px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mini-logo {
-      width: 24px;
-      height: auto;
-      flex-shrink: 0;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-mini-logo { width: 24px; height: auto; flex-shrink: 0; }
     .brand-group { display: flex; flex-direction: column; }
     .brand { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
     .clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
     .controls { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
@@ -196,7 +169,6 @@
     .icon-btn:active { transform: scale(0.97); }
     .icon-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
-    /* Вкладки навигации: Меню / Дежурство */
     .nav-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -225,7 +197,6 @@
       box-shadow: 0 2px 8px var(--active-ring);
     }
 
-    /* Главная карточка: Сейчас / Следующее */
     .hero {
       background: var(--surface);
       backdrop-filter: blur(12px);
@@ -307,9 +278,7 @@
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-dish-card:hover .hero-dish-img {
-      transform: scale(1.03);
-    }
+    .hero-dish-card:hover .hero-dish-img { transform: scale(1.03); }
 
     .hero-dish-name {
       padding: 10px 12px;
@@ -318,7 +287,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Плашка дежурных под блюдами в Hero */
     .hero-duty-box {
       margin-top: 14px;
       padding-top: 14px;
@@ -380,15 +348,8 @@
     .shift-tag.girls { background: var(--girl-bg); color: var(--girl-text); }
     .shift-tag.boys { background: var(--boy-bg); color: var(--boy-text); }
     .shift-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .shift-names { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--text); }
 
-    .shift-names {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    /* Навигация по дням */
     .section-label {
       font-size: 12px;
       font-weight: 600;
@@ -433,7 +394,6 @@
       box-shadow: 0 4px 12px var(--active-ring);
     }
 
-    /* Список приёмов пищи */
     .timeline { display: flex; flex-direction: column; gap: 10px; }
 
     .meal-card {
@@ -474,7 +434,6 @@
     }
     .dish-title { font-size: 15px; font-weight: 500; flex: 1; }
 
-    /* Вкладка дежурства (Duty Tab) */
     .duty-day-nav {
       display: flex;
       justify-content: space-between;
@@ -505,7 +464,6 @@
       margin-top: 6px;
     }
 
-    /* Админ панель и модалка */
     .admin-bar {
       background: var(--surface);
       border: 1px dashed var(--muted);
@@ -642,7 +600,6 @@
   </style>
 </head>
 <body>
-  <!-- Стартовая заставка с плавным появлением и исчезновением логотипа -->
   <div class="splash-screen" id="splashScreen">
     <svg class="splash-logo" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -659,7 +616,6 @@
     <div class="splash-title">AKYLMAN • CANTEEN</div>
   </div>
 
-  <!-- Огромный полупрозрачный логотип на заднем фоне -->
   <svg class="bg-watermark" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="goldWatermark" x1="0" y1="0" x2="400" y2="380" gradientUnits="userSpaceOnUse">
@@ -702,13 +658,13 @@
         <div style="font-weight:600;" id="adminRoleTitle">Режим админа</div>
         <div id="dbSizeInfo" style="font-size:11px; color:var(--muted);">База: ~0 КБ / 1000 КБ</div>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="icon-btn" id="recompressBtn" onclick="recompressAllPhotos()" style="display:none;">Сжать все фото</button>
         <button class="icon-btn primary" id="saveBtn" onclick="saveAllToCloud()">Сохранить</button>
         <button class="icon-btn" onclick="logoutAdmin()">Выйти</button>
       </div>
     </div>
 
-    <!-- ВКЛАДКА 1: МЕНЮ -->
     <div id="menuView">
       <section class="hero animate-in" style="animation-delay: 0.16s;" id="hero"></section>
       <div class="section-label animate-in" style="animation-delay: 0.22s;" id="dayLabel">Күндүн менюсу</div>
@@ -716,7 +672,6 @@
       <div class="timeline animate-in" style="animation-delay: 0.32s;" id="timeline"></div>
     </div>
 
-    <!-- ВКЛАДКА 2: КЕЗМЕТ (ДЕЖУРСТВО) -->
     <div id="dutyView" style="display:none;"></div>
 
     <div class="footer-admin">
@@ -724,7 +679,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно входа -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <div class="modal-tabs">
@@ -769,7 +723,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Плавное скрытие стартовой заставки через 1.1 секунду
     window.addEventListener("load", () => {
       setTimeout(() => {
         const splash = document.getElementById("splashScreen");
@@ -1081,9 +1034,7 @@
       return menuState.images[imgKeyOrData] || menuState.images.meat;
     }
 
-    async function compressTo500pxWebP(file) {
-      const bitmap = await createImageBitmap(file);
-      const maxDim = 340;
+    function resizeBitmapToJpeg(bitmap, maxDim = 320, quality = 0.65) {
       let { width, height } = bitmap;
       if (width > maxDim || height > maxDim) {
         if (width >= height) {
@@ -1099,8 +1050,22 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       ctx.drawImage(bitmap, 0, 0, width, height);
-      return canvas.toDataURL("image/webp", 0.68);
+      return canvas.toDataURL("image/jpeg", quality);
     }
+
+    async function compressToSmallJpeg(fileOrDataUrl) {
+      if (typeof fileOrDataUrl === "string") {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(resizeBitmapToJpeg(img, 320, 0.65));
+          img.onerror = () => resolve(fileOrDataUrl);
+          img.src = fileOrDataUrl;
+        });
+      }
+      const bitmap = await createImageBitmap(fileOrDataUrl);
+      return resizeBitmapToJpeg(bitmap, 320, 0.65);
+    }
+
     function updateDbSizeIndicator() {
       const el = document.getElementById("dbSizeInfo");
       if (!el) return;
@@ -1130,11 +1095,40 @@
           dutyState = remoteDuty;
           localStorage.setItem("akylman_duty_cache", JSON.stringify(dutyState));
         }
+        updateDbSizeIndicator();
         render();
       } catch (e) {
         console.warn("Cache mode:", e);
       }
     }
+
+    window.recompressAllPhotos = async function () {
+      const btn = document.getElementById("recompressBtn");
+      btn.textContent = "Сжимаю...";
+      try {
+        if (menuState.images?.porridge?.startsWith("data:")) {
+          menuState.images.porridge = await compressToSmallJpeg(menuState.images.porridge);
+        }
+        for (const w of [1, 2]) {
+          for (const dKey of Object.keys(menuState.menu[w])) {
+            for (const sKey of Object.keys(menuState.menu[w][dKey])) {
+              for (const dish of menuState.menu[w][dKey][sKey]) {
+                if (dish.img && dish.img.startsWith("data:")) {
+                  dish.img = await compressToSmallJpeg(dish.img);
+                }
+              }
+            }
+          }
+        }
+        await window.saveAllToCloud();
+        render();
+        btn.textContent = "Готово ✓";
+        setTimeout(() => (btn.textContent = "Сжать все фото"), 1800);
+      } catch (e) {
+        alert("Ошибка сжатия: " + e.message);
+        btn.textContent = "Сжать все фото";
+      }
+    };
 
     window.saveAllToCloud = async function () {
       const btn = document.getElementById("saveBtn");
@@ -1143,7 +1137,7 @@
         if (adminRole?.type === "super") {
           const bytes = new Blob([JSON.stringify(menuState)]).size;
           if (bytes > 980 * 1024) {
-            alert("Превышен лимит 1 МБ на документ меню.");
+            alert("Превышен лимит 1 МБ на документ меню. Нажмите «Сжать все фото» сверху.");
             btn.textContent = "Сохранить";
             return;
           }
@@ -1172,7 +1166,7 @@
       const backupState = JSON.stringify(menuState);
       label.textContent = "Сжатие...";
       try {
-        const dataUrl = await compressTo500pxWebP(file);
+        const dataUrl = await compressToSmallJpeg(file);
         const dish = menuState.menu[week][dayKey][slotId][dishIdx];
         if (dish.img === "porridge") {
           menuState.images.porridge = dataUrl;
@@ -1182,7 +1176,7 @@
         const bytes = new Blob([JSON.stringify(menuState)]).size;
         if (bytes > 980 * 1024) {
           menuState = JSON.parse(backupState);
-          alert("Превышен лимит 1 МБ. Перезалейте пару старых фото (теперь они сжимаются в 3 раза сильнее).");
+          alert("Превышен лимит 1 МБ. Нажмите сверху кнопку «Сжать все фото»!");
           render();
           return;
         }
@@ -1226,6 +1220,7 @@
       const bar = document.getElementById("adminBar");
       const openBtn = document.getElementById("openAdminBtn");
       const roleTitle = document.getElementById("adminRoleTitle");
+      const recompressBtn = document.getElementById("recompressBtn");
 
       if (adminRole) {
         bar.style.display = "flex";
@@ -1233,6 +1228,9 @@
         roleTitle.textContent = adminRole.type === "super"
           ? "Главный админ (Меню + Все классы)"
           : `Староста класса ${adminRole.className}`;
+        if (recompressBtn) {
+          recompressBtn.style.display = adminRole.type === "super" ? "inline-flex" : "none";
+        }
         updateDbSizeIndicator();
       } else {
         bar.style.display = "none";
